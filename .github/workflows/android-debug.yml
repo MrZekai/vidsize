@@ -11,6 +11,11 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# Ayni dalda yeni calisma baslayinca eskisi iptal edilir (dakika tasarrufu).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
